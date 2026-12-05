@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import Icon from './Icon'
 import './ModalShell.css'
@@ -32,11 +32,13 @@ export default function ModalShell({ title, onClose, children, width = 448, onSu
   const panelRef = useRef<HTMLElement | null>(null)
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
+  // Captured during the first render: an autoFocus field takes focus at commit, before any effect runs,
+  // so reading document.activeElement in the effect would record a control inside the dialog.
+  const [opener] = useState(() => document.activeElement as HTMLElement | null)
 
   useEffect(() => {
     const id = Symbol('modal')
     openModals.push(id)
-    const opener = document.activeElement as HTMLElement | null
     const root = document.getElementById('root')
     root?.setAttribute('inert', '')
     const prevOverflow = document.body.style.overflow
@@ -79,7 +81,7 @@ export default function ModalShell({ title, onClose, children, width = 448, onSu
       }
       if (opener?.isConnected) opener.focus()
     }
-  }, [])
+  }, [opener])
 
   return createPortal(
     <div
