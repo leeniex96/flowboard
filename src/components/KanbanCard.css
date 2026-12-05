@@ -1,0 +1,35 @@
+.kanban-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: 13px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  cursor: grab;
+}
+.kanban-card:hover,
+.kanban-card:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-card);
+}
+.kanban-card__title {
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--letter-spacing-tight);
+  overflow-wrap: anywhere;
+}
+.kanban-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+.kanban-card__date { font-size: var(--font-size-xs); color: var(--color-muted); white-space: nowrap; }
+.kanban-card__assignee {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-xs);
+  color: var(--color-muted);
+}

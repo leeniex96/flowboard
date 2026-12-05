@@ -1,0 +1,39 @@
+.field { display: flex; flex-direction: column; gap: var(--spacing-sm); min-width: 0; }
+
+.label { font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); color: var(--color-text); }
+.label--muted-uppercase {
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.control {
+  width: 100%;
+  padding: 10px var(--spacing-md);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+}
+.control::placeholder { color: var(--color-muted); }
+/* Focus: 2px primary border (padding reduced by 1px so size stays the same) */
+.control:focus {
+  outline: none;
+  border: 2px solid var(--color-primary);
+  padding: 9px 11px;
+}
+.control--textarea { min-height: 80px; resize: vertical; }
+.control--select { appearance: none; -webkit-appearance: none; padding-right: 40px; color: var(--color-text); }
+.control--select:focus { padding-right: 39px; }
+
+.select-wrap { position: relative; }
+.select-wrap__chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-md);
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  pointer-events: none;
+}

@@ -1,0 +1,87 @@
+import { useState, type FormEvent } from 'react'
+import { supabase } from '../supabase'
+import Button from './ui/Button'
+import Icon from './ui/Icon'
+import { TextInput } from './ui/Field'
+import './Auth.css'
+
+type Mode = 'password' | 'magic' | 'signup'
+
+const TABS: { id: Mode; label: string }[] = [
+  { id: 'password', label: 'Password' },
+  { id: 'magic', label: 'Magic link' },
+  { id: 'signup', label: 'Sign up' },
+]
+
+const SUBMIT_LABEL: Record<Mode, string> = {
+  password: 'Sign in',
+  magic: 'Send magic link',
+  signup: 'Sign up',
+}
+
+export default function Auth() {
+  const [mode, setMode] = useState<Mode>('password')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    setBusy(true)
+    setMessage('')
+    if (mode === 'password') {
+      const { error } = await supabase.auth.signInWithPassword({ email, password })
+      if (error) setMessage(error.message)
+    } else if (mode === 'magic') {
+      const { error } = await supabase.auth.signInWithOtp({ email })
+      setMessage(error ? error.message : 'Check your email for a sign-in link.')
+    } else {
+      const { data, error } = await supabase.auth.signUp({ email, password })
+      if (error) setMessage(error.message)
+      else if (!data.session) setMessage('Check your email to confirm your account, then sign in.')
+    }
+    setBusy(false)
+  }
+
+  return (
+    <div className="auth">
+      <div className="auth__brand">
+        <span className="auth__logo">
+          <Icon name="logo" size={24} />
+        </span>
+        <h1 className="auth__title">FlowBoard</h1>
+        <p className="auth__subtitle">Sign in to manage your boards</p>
+      </div>
+
+      <form className="auth__card" onSubmit={submit}>
+        <div className="auth__tabs" role="tablist">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={mode === t.id}
+              className={`auth__tab${mode === t.id ? ' auth__tab--active' : ''}`}
+              onClick={() => {
+                setMode(t.id)
+                setMessage('')
+              }}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        <TextInput id="auth-email" label="Email Address" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
+        {mode !== 'magic' && (
+          <TextInput id="auth-password" label="Password" type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+        )}
+        {message && <p className="auth__message">{message}</p>}
+        <Button type="submit" variant="primary" className="auth__submit" disabled={busy}>
+          {SUBMIT_LABEL[mode]}
+        </Button>
+      </form>
+    </div>
+  )
+}
