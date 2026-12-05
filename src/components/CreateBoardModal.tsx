@@ -38,6 +38,7 @@ export default function CreateBoardModal({ onCreate, onClose }: Props) {
         onChange={(e) => setName(e.target.value)}
         required
         autoFocus
+        maxLength={100}
       />
       <div className="modal-actions modal-actions--end">
         <Button variant="secondary" onClick={onClose}>

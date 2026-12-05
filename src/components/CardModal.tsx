@@ -50,8 +50,8 @@ export default function CardModal({ card, defaultColumn, onSave, onDelete, onClo
 
   return (
     <ModalShell title={card ? 'Edit card' : 'New card'} width={512} onClose={onClose} onSubmit={submit} error={error}>
-      <TextInput id="card-name" label="Name" placeholder="Enter card name..." value={title} onChange={(e) => setTitle(e.target.value)} required autoFocus />
-      <Textarea id="card-description" label="Description" labelStyle="muted-uppercase" placeholder="Add a description..." value={description} onChange={(e) => setDescription(e.target.value)} />
+      <TextInput id="card-name" label="Name" placeholder="Enter card name..." value={title} onChange={(e) => setTitle(e.target.value)} required autoFocus maxLength={200} />
+      <Textarea id="card-description" label="Description" labelStyle="muted-uppercase" placeholder="Add a description..." value={description} onChange={(e) => setDescription(e.target.value)} maxLength={5000} />
       <div className="modal-row">
         <Select id="card-column" label="Status" labelStyle="muted-uppercase" value={column} onChange={(e) => setColumn(e.target.value as ColumnId)}>
           {COLUMNS.map((c) => (
@@ -67,7 +67,7 @@ export default function CardModal({ card, defaultColumn, onSave, onDelete, onClo
         </Select>
       </div>
       <div className="modal-row">
-        <TextInput id="card-assignee" label="Assignee" labelStyle="muted-uppercase" placeholder="Who's this for?" value={assignee} onChange={(e) => setAssignee(e.target.value)} required />
+        <TextInput id="card-assignee" label="Assignee" labelStyle="muted-uppercase" placeholder="Who's this for?" value={assignee} onChange={(e) => setAssignee(e.target.value)} required maxLength={100} />
         <TextInput id="card-due" label="Due Date" labelStyle="muted-uppercase" type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} required />
       </div>
       <div className="modal-actions modal-actions--split">

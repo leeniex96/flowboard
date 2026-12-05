@@ -32,13 +32,14 @@ export default function Auth() {
     setMessage('')
     if (mode === 'password') {
       const { error } = await supabase.auth.signInWithPassword({ email, password })
-      if (error) setMessage(error.message)
+      // Generic message: don't reveal whether the email has an account.
+      if (error) setMessage(error.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : 'Invalid email or password.')
     } else if (mode === 'magic') {
       const { error } = await supabase.auth.signInWithOtp({ email })
-      setMessage(error ? error.message : 'Check your email for a sign-in link.')
+      setMessage(error?.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : 'If that email can sign in, a link is on its way. Check your inbox.')
     } else {
       const { data, error } = await supabase.auth.signUp({ email, password })
-      if (error) setMessage(error.message)
+      if (error) setMessage(error.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : error.message)
       else if (!data.session) setMessage('Check your email to confirm your account, then sign in.')
     }
     setBusy(false)
@@ -75,7 +76,7 @@ export default function Auth() {
 
         <TextInput id="auth-email" label="Email Address" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
         {mode !== 'magic' && (
-          <TextInput id="auth-password" label="Password" type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+          <TextInput id="auth-password" label="Password" type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={mode === 'signup' ? 8 : undefined} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
         )}
         {message && <p className="auth__message">{message}</p>}
         <Button type="submit" variant="primary" className="auth__submit" disabled={busy}>
