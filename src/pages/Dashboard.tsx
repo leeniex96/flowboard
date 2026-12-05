@@ -4,6 +4,7 @@ import type { BoardData } from '../types'
 import BoardTile from '../components/BoardTile'
 import CreateBoardModal from '../components/CreateBoardModal'
 import Button from '../components/ui/Button'
+import { useAnnounce } from '../lib/announce'
 import './pages.css'
 
 interface BoardRow {
@@ -20,6 +21,7 @@ export default function Dashboard({ onOpenBoard }: { onOpenBoard: (id: string) =
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
+  const announce = useAnnounce()
 
   useEffect(() => {
     supabase
@@ -28,7 +30,11 @@ export default function Dashboard({ onOpenBoard }: { onOpenBoard: (id: string) =
       .order('created_at')
       .then(({ data, error }) => {
         if (error) setError(error.message)
-        else setBoards((data as BoardRow[]).map(toBoard))
+        else {
+          const list = (data as BoardRow[]).map(toBoard)
+          setBoards(list)
+          announce(`${list.length} ${list.length === 1 ? 'board' : 'boards'} loaded`)
+        }
         setLoading(false)
       })
   }, [])
@@ -39,6 +45,7 @@ export default function Dashboard({ onOpenBoard }: { onOpenBoard: (id: string) =
     if (error) return error.message
     setBoards((prev) => [...prev, toBoard(data as BoardRow)])
     setCreating(false)
+    announce(`Board ${name} created`)
     return null
   }
 
@@ -50,7 +57,8 @@ export default function Dashboard({ onOpenBoard }: { onOpenBoard: (id: string) =
           New Board
         </Button>
       </div>
-      {error && <div className="notice notice--error">{error}</div>}
+      {loading && <p role="status" className="page__empty">Loading boards…</p>}
+      {error && <div className="notice notice--error" role="alert">{error}</div>}
       {!loading && boards.length === 0 && !error && (
         <p className="page__empty">No boards yet. Create your first one with New Board.</p>
       )}

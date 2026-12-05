@@ -24,29 +24,38 @@ export default function Auth() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [message, setMessage] = useState('')
+  const [isError, setIsError] = useState(false)
   const [busy, setBusy] = useState(false)
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setBusy(true)
     setMessage('')
+    setIsError(false)
     if (mode === 'password') {
       const { error } = await supabase.auth.signInWithPassword({ email, password })
       // Generic message: don't reveal whether the email has an account.
-      if (error) setMessage(error.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : 'Invalid email or password.')
+      if (error) {
+        setIsError(true)
+        setMessage(error.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : 'Invalid email or password.')
+      }
     } else if (mode === 'magic') {
       const { error } = await supabase.auth.signInWithOtp({ email })
+      setIsError(error?.status === 429)
       setMessage(error?.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : 'If that email can sign in, a link is on its way. Check your inbox.')
     } else {
       const { data, error } = await supabase.auth.signUp({ email, password })
-      if (error) setMessage(error.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : error.message)
+      if (error) {
+        setIsError(true)
+        setMessage(error.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : error.message)
+      }
       else if (!data.session) setMessage('Check your email to confirm your account, then sign in.')
     }
     setBusy(false)
   }
 
   return (
-    <div className="auth">
+    <main className="auth">
       <div className="auth__brand">
         <span className="auth__logo">
           <Icon name="logo" size={24} />
@@ -78,11 +87,13 @@ export default function Auth() {
         {mode !== 'magic' && (
           <TextInput id="auth-password" label="Password" type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={mode === 'signup' ? 8 : undefined} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
         )}
-        {message && <p className="auth__message">{message}</p>}
+        <div role={isError ? 'alert' : 'status'}>
+          {message && <p className={`auth__message${isError ? ' auth__message--error' : ''}`}>{isError && <strong>Error: </strong>}{message}</p>}
+        </div>
         <Button type="submit" variant="primary" className="auth__submit" disabled={busy}>
           {SUBMIT_LABEL[mode]}
         </Button>
       </form>
-    </div>
+    </main>
   )
 }

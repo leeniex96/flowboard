@@ -5,6 +5,7 @@ import Auth from './components/Auth'
 import Navbar from './components/Navbar'
 import Dashboard from './pages/Dashboard'
 import BoardView from './pages/BoardView'
+import { AnnouncerProvider } from './lib/announce'
 
 /** Tiny hash router: "#/board/<id>" shows a board, anything else shows My Boards. */
 function useBoardRoute() {
@@ -42,13 +43,13 @@ export default function App() {
     return () => data.subscription.unsubscribe()
   }, [])
 
-  if (!ready) return null
+  if (!ready) return <p role="status" className="page__empty">Loading…</p>
   if (!session) return <Auth />
 
   return (
-    <>
+    <AnnouncerProvider>
       <Navbar userEmail={session.user.email ?? ''} onHome={goHome} onSignOut={() => supabase.auth.signOut()} />
       {boardId ? <BoardView key={boardId} boardId={boardId} onBack={goHome} /> : <Dashboard onOpenBoard={openBoard} />}
-    </>
+    </AnnouncerProvider>
   )
 }

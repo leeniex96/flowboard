@@ -3,6 +3,7 @@ import { supabase } from '../supabase'
 import { COLUMNS, type CardData, type CardValues, type ColumnId } from '../types'
 import Column from '../components/Column'
 import CardModal from '../components/CardModal'
+import { useAnnounce } from '../lib/announce'
 import './pages.css'
 
 interface CardRow {
@@ -40,6 +41,8 @@ export default function BoardView({ boardId, onBack }: Props) {
   const [modalOpen, setModalOpen] = useState(false)
   const [editing, setEditing] = useState<CardData | null>(null)
   const [newColumn, setNewColumn] = useState<ColumnId>('todo')
+  const [loading, setLoading] = useState(true)
+  const announce = useAnnounce()
 
   useEffect(() => {
     supabase
@@ -58,7 +61,12 @@ export default function BoardView({ boardId, onBack }: Props) {
       .order('created_at')
       .then(({ data, error }) => {
         if (error) setError(error.message)
-        else setCards((data as CardRow[]).map(toCard))
+        else {
+          const list = (data as CardRow[]).map(toCard)
+          setCards(list)
+          announce(`Board loaded, ${list.length} ${list.length === 1 ? 'card' : 'cards'}`)
+        }
+        setLoading(false)
       })
   }, [boardId])
 
@@ -87,6 +95,7 @@ export default function BoardView({ boardId, onBack }: Props) {
       const { error } = await supabase.from('cards').update(fields).eq('id', editing.id)
       if (error) return error.message
       setCards((prev) => prev.map((c) => (c.id === editing.id ? { ...c, ...values } : c)))
+      announce(`Card ${values.title} saved`)
     } else {
       const { data, error } = await supabase
         .from('cards')
@@ -95,6 +104,7 @@ export default function BoardView({ boardId, onBack }: Props) {
         .single()
       if (error) return error.message
       setCards((prev) => [...prev, toCard(data as CardRow)])
+      announce(`Card ${values.title} created`)
     }
     close()
     return null
@@ -102,8 +112,10 @@ export default function BoardView({ boardId, onBack }: Props) {
 
   const remove = async (id: string) => {
     const previous = cards
+    const removed = cards.find((c) => c.id === id)
     close()
     setCards((prev) => prev.filter((c) => c.id !== id))
+    announce(`Card ${removed?.title ?? ''} deleted`)
     const { error } = await supabase.from('cards').delete().eq('id', id)
     if (error) {
       setCards(previous)
@@ -113,7 +125,9 @@ export default function BoardView({ boardId, onBack }: Props) {
 
   const move = async (id: string, column: ColumnId) => {
     const previous = cards
+    const moved = cards.find((c) => c.id === id)
     setCards((prev) => prev.map((c) => (c.id === id ? { ...c, column } : c)))
+    if (moved) announce(`Card ${moved.title} moved to ${COLUMNS.find((c) => c.id === column)?.label ?? column}`)
     const { error } = await supabase.from('cards').update({ column }).eq('id', id)
     if (error) {
       setCards(previous)
@@ -131,6 +145,7 @@ export default function BoardView({ boardId, onBack }: Props) {
         <h1 className="breadcrumb__name">{boardName}</h1>
         <span className="breadcrumb__count">{COLUMNS.length} columns</span>
       </div>
+      {loading && <p role="status" className="page__empty">Loading board…</p>}
       {error && (
         <div className="notice notice--error" role="alert">
           {error}{' '}
