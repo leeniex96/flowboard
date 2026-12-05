@@ -13,10 +13,11 @@ interface Props {
   onDropCard: (cardId: string, column: ColumnId) => void
   onAddCard: (column: ColumnId) => void
   onOpenCard: (card: CardData) => void
+  onMoveCard: (cardId: string, column: ColumnId) => void
 }
 
 /** One kanban column: name + count, cards (or the empty drop zone), and an Add card button. */
-export default function Column({ id, label, cards, onDropCard, onAddCard, onOpenCard }: Props) {
+export default function Column({ id, label, cards, onDropCard, onAddCard, onOpenCard, onMoveCard }: Props) {
   const [over, setOver] = useState(false)
 
   return (
@@ -43,13 +44,13 @@ export default function Column({ id, label, cards, onDropCard, onAddCard, onOpen
       {cards.length === 0 ? (
         <div className="column__empty">
           <Icon name="upload" />
-          <p>Drop a card here or add one below</p>
+          <p>No cards yet. Drag a card here or use Add card.</p>
         </div>
       ) : (
         <ul className="column__cards">
           {cards.map((c) => (
             <li key={c.id}>
-              <KanbanCard card={c} onOpen={onOpenCard} />
+              <KanbanCard card={c} onOpen={onOpenCard} onMove={onMoveCard} />
             </li>
           ))}
         </ul>

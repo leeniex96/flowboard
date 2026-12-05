@@ -138,6 +138,19 @@ export default function BoardView({ boardId }: Props) {
     }
   }
 
+  // A moved card re-mounts in its new column, so restore focus to it afterwards.
+  const focusAfterMove = useRef<string | null>(null)
+  const moveFromMenu = (id: string, column: ColumnId) => {
+    focusAfterMove.current = id
+    void move(id, column)
+  }
+  useEffect(() => {
+    const id = focusAfterMove.current
+    if (!id) return
+    focusAfterMove.current = null
+    document.querySelector<HTMLElement>(`[data-card-open="${CSS.escape(id)}"]`)?.focus()
+  }, [cards])
+
   return (
     <main className="page page--board">
       <div className="breadcrumb">
@@ -173,6 +186,7 @@ export default function BoardView({ boardId }: Props) {
             onDropCard={move}
             onAddCard={openNew}
             onOpenCard={openEdit}
+            onMoveCard={moveFromMenu}
           />
         ))}
       </div>
