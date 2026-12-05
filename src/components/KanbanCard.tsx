@@ -32,7 +32,10 @@ export default function KanbanCard({ card, onOpen }: Props) {
       <p className="kanban-card__title">{card.title}</p>
       <div className="kanban-card__meta">
         <PriorityBadge priority={card.priority} />
-        <span className="kanban-card__date">{formatShortDate(card.dueDate)}</span>
+        <time className="kanban-card__date" dateTime={card.dueDate}>
+          <span className="sr-only">Due </span>
+          {formatShortDate(card.dueDate)}
+        </time>
       </div>
       {card.assignee && (
         <div className="kanban-card__assignee">

@@ -22,7 +22,7 @@ export default function Column({ id, label, cards, onDropCard, onAddCard, onOpen
   return (
     <section
       className={`column${over ? ' column--over' : ''}`}
-      aria-label={label}
+      aria-labelledby={`column-${id}-title`}
       onDragOver={(e) => {
         e.preventDefault()
         setOver(true)
@@ -36,7 +36,7 @@ export default function Column({ id, label, cards, onDropCard, onAddCard, onOpen
       }}
     >
       <header className="column__header">
-        <h2 className="column__name">{label}</h2>
+        <h2 id={`column-${id}-title`} className="column__name">{label}</h2>
         <CountBadge count={cards.length} />
       </header>
 
@@ -46,11 +46,13 @@ export default function Column({ id, label, cards, onDropCard, onAddCard, onOpen
           <p>Drop a card here or add one below</p>
         </div>
       ) : (
-        <div className="column__cards">
+        <ul className="column__cards">
           {cards.map((c) => (
-            <KanbanCard key={c.id} card={c} onOpen={onOpenCard} />
+            <li key={c.id}>
+              <KanbanCard card={c} onOpen={onOpenCard} />
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       <Button variant="ghost-muted" icon="plus" className="column__add" onClick={() => onAddCard(id)}>

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { supabase } from '../supabase'
 import type { BoardData } from '../types'
 import BoardTile from '../components/BoardTile'
 import CreateBoardModal from '../components/CreateBoardModal'
 import Button from '../components/ui/Button'
 import { useAnnounce } from '../lib/announce'
+import { usePageTitle, useRouteFocus } from '../lib/usePageTitle'
 import './pages.css'
 
 interface BoardRow {
@@ -16,12 +17,15 @@ interface BoardRow {
 const toBoard = (r: BoardRow): BoardData => ({ id: r.id, name: r.name, createdAt: r.created_at })
 
 /** "My Boards": board tiles plus the New Board action. */
-export default function Dashboard({ onOpenBoard }: { onOpenBoard: (id: string) => void }) {
+export default function Dashboard() {
   const [boards, setBoards] = useState<BoardData[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
   const announce = useAnnounce()
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  usePageTitle('My Boards')
+  useRouteFocus(headingRef)
 
   useEffect(() => {
     supabase
@@ -52,7 +56,7 @@ export default function Dashboard({ onOpenBoard }: { onOpenBoard: (id: string) =
   return (
     <main className="page">
       <div className="page__header">
-        <h1 className="page__title">My Boards</h1>
+        <h1 className="page__title" ref={headingRef} tabIndex={-1}>My Boards</h1>
         <Button variant="accent" icon="plus" onClick={() => setCreating(true)}>
           New Board
         </Button>
@@ -62,11 +66,13 @@ export default function Dashboard({ onOpenBoard }: { onOpenBoard: (id: string) =
       {!loading && boards.length === 0 && !error && (
         <p className="page__empty">No boards yet. Create your first one with New Board.</p>
       )}
-      <div className="board-grid">
+      <ul className="board-grid">
         {boards.map((b) => (
-          <BoardTile key={b.id} board={b} onOpen={onOpenBoard} />
+          <li key={b.id}>
+            <BoardTile board={b} />
+          </li>
         ))}
-      </div>
+      </ul>
       {creating && <CreateBoardModal onCreate={create} onClose={() => setCreating(false)} />}
     </main>
   )

@@ -12,6 +12,9 @@
 .page__empty { color: var(--color-muted); font-size: var(--font-size-sm); }
 
 .board-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: var(--spacing-lg);
@@ -19,7 +22,7 @@
 
 .breadcrumb { display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--spacing-md); }
 .breadcrumb__link,
-.breadcrumb__sep { padding: 0; border: none; background: transparent; color: var(--color-muted); font-size: var(--font-size-base); }
+.breadcrumb__sep { display: inline-flex; align-items: center; min-height: 24px; text-decoration: none; padding: 0; border: none; background: transparent; color: var(--color-muted); font-size: var(--font-size-base); }
 .breadcrumb__link:hover { color: var(--color-primary); }
 .breadcrumb__name { font-size: var(--font-size-2xl); font-weight: var(--font-weight-medium); overflow-wrap: anywhere; }
 .breadcrumb__count { color: var(--color-muted); font-size: var(--font-size-sm); }

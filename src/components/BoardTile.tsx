@@ -2,12 +2,12 @@ import type { BoardData } from '../types'
 import { formatCreated } from '../lib/format'
 import './BoardTile.css'
 
-/** Clickable tile on the My Boards dashboard. */
-export default function BoardTile({ board, onOpen }: { board: BoardData; onOpen: (id: string) => void }) {
+/** Link tile on the My Boards dashboard. */
+export default function BoardTile({ board }: { board: BoardData }) {
   return (
-    <button type="button" className="board-tile" onClick={() => onOpen(board.id)}>
+    <a href={`#/board/${board.id}`} className="board-tile">
       <span className="board-tile__title">{board.name}</span>
       <span className="board-tile__date">{formatCreated(board.createdAt)}</span>
-    </button>
+    </a>
   )
 }

@@ -3,6 +3,7 @@ import { supabase } from '../supabase'
 import Button from './ui/Button'
 import Icon from './ui/Icon'
 import { TextInput } from './ui/Field'
+import { usePageTitle } from '../lib/usePageTitle'
 import './Auth.css'
 
 /** Where confirmation / magic links should return to (the app, not the landing page). */
@@ -23,6 +24,7 @@ const SUBMIT_LABEL: Record<Mode, string> = {
 }
 
 export default function Auth() {
+  usePageTitle('Sign in')
   const [mode, setMode] = useState<Mode>('password')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')

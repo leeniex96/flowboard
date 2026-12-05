@@ -9,7 +9,7 @@ const Dashboard = lazy(() => import('./pages/Dashboard'))
 const BoardView = lazy(() => import('./pages/BoardView'))
 
 /** Tiny hash router: "#/board/<id>" shows a board, anything else shows My Boards. */
-function useBoardRoute() {
+function useBoardRoute(): string | null {
   const read = () => window.location.hash.match(/^#\/board\/(.+)$/)?.[1] ?? null
   const [boardId, setBoardId] = useState<string | null>(read)
 
@@ -19,21 +19,13 @@ function useBoardRoute() {
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
 
-  return {
-    boardId,
-    openBoard: (id: string) => {
-      window.location.hash = `/board/${id}`
-    },
-    goHome: () => {
-      window.location.hash = '/'
-    },
-  }
+  return boardId
 }
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null)
   const [ready, setReady] = useState(false)
-  const { boardId, openBoard, goHome } = useBoardRoute()
+  const boardId = useBoardRoute()
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -49,9 +41,9 @@ export default function App() {
 
   return (
     <AnnouncerProvider>
-      <Navbar userEmail={session.user.email ?? ''} onHome={goHome} onSignOut={() => supabase.auth.signOut()} />
+      <Navbar userEmail={session.user.email ?? ''} onSignOut={() => supabase.auth.signOut()} />
       <Suspense fallback={<p role="status" className="page__empty">Loading…</p>}>
-        {boardId ? <BoardView key={boardId} boardId={boardId} onBack={goHome} /> : <Dashboard onOpenBoard={openBoard} />}
+        {boardId ? <BoardView key={boardId} boardId={boardId} /> : <Dashboard />}
       </Suspense>
     </AnnouncerProvider>
   )

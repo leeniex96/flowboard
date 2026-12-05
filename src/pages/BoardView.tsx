@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { supabase } from '../supabase'
 import { COLUMNS, type CardData, type CardValues, type ColumnId } from '../types'
 import Column from '../components/Column'
 import CardModal from '../components/CardModal'
 import { useAnnounce } from '../lib/announce'
+import { usePageTitle, useRouteFocus } from '../lib/usePageTitle'
 import './pages.css'
 
 interface CardRow {
@@ -30,11 +31,10 @@ const toCard = (r: CardRow): CardData => ({
 
 interface Props {
   boardId: string
-  onBack: () => void
 }
 
 /** One board: breadcrumb, column count and the kanban columns. */
-export default function BoardView({ boardId, onBack }: Props) {
+export default function BoardView({ boardId }: Props) {
   const [boardName, setBoardName] = useState('')
   const [cards, setCards] = useState<CardData[]>([])
   const [error, setError] = useState('')
@@ -43,6 +43,9 @@ export default function BoardView({ boardId, onBack }: Props) {
   const [newColumn, setNewColumn] = useState<ColumnId>('todo')
   const [loading, setLoading] = useState(true)
   const announce = useAnnounce()
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  usePageTitle(boardName)
+  useRouteFocus(headingRef)
 
   useEffect(() => {
     supabase
@@ -138,11 +141,17 @@ export default function BoardView({ boardId, onBack }: Props) {
   return (
     <main className="page page--board">
       <div className="breadcrumb">
-        <button type="button" className="breadcrumb__link" onClick={onBack}>
-          Boards
-        </button>
-        <span className="breadcrumb__sep">/</span>
-        <h1 className="breadcrumb__name">{boardName}</h1>
+        <nav aria-label="Breadcrumb">
+          <a href="#/" className="breadcrumb__link">
+            Boards
+          </a>
+        </nav>
+        <span className="breadcrumb__sep" aria-hidden="true">
+          /
+        </span>
+        <h1 className="breadcrumb__name" ref={headingRef} tabIndex={-1}>
+          {boardName || 'Board'}
+        </h1>
         <span className="breadcrumb__count">{COLUMNS.length} columns</span>
       </div>
       {loading && <p role="status" className="page__empty">Loading board…</p>}

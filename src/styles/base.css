@@ -44,3 +44,6 @@ button { cursor: pointer; }
   white-space: nowrap;
   border: 0;
 }
+
+/* Headings are focused programmatically on route change; no ring needed there. */
+h1[tabindex="-1"]:focus { outline: none; }
