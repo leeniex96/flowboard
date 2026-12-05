@@ -25,3 +25,7 @@ npm-debug.log*
 .idea
 .vscode
 .claude
+
+# Test cache
+.vitest
+coverage
