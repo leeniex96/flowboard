@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { COLUMNS, PRIORITIES, type CardData, type CardValues, type ColumnId, type Priority } from '../types'
 import ModalShell from './ui/ModalShell'
 import Button from './ui/Button'
@@ -27,6 +27,18 @@ export default function CardModal({ card, defaultColumn, onSave, onDelete, onClo
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [confirmingDelete, setConfirmingDelete] = useState(false)
+
+  const deleteBtnRef = useRef<HTMLButtonElement>(null)
+  const keepBtnRef = useRef<HTMLButtonElement>(null)
+  const confirmedOnce = useRef(false)
+  useEffect(() => {
+    if (confirmingDelete) {
+      confirmedOnce.current = true
+      keepBtnRef.current?.focus()
+    } else if (confirmedOnce.current) {
+      deleteBtnRef.current?.focus()
+    }
+  }, [confirmingDelete])
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -74,8 +86,8 @@ export default function CardModal({ card, defaultColumn, onSave, onDelete, onClo
         {card && onDelete ? (
           confirmingDelete ? (
             <div className="modal-actions__primary">
-              <span>Delete this card?</span>
-              <Button variant="secondary" onClick={() => setConfirmingDelete(false)}>
+              <span role="alert">Delete this card?</span>
+              <Button ref={keepBtnRef} variant="secondary" onClick={() => setConfirmingDelete(false)}>
                 Keep
               </Button>
               <Button variant="danger-text" onClick={() => onDelete(card.id)}>
@@ -83,7 +95,7 @@ export default function CardModal({ card, defaultColumn, onSave, onDelete, onClo
               </Button>
             </div>
           ) : (
-            <Button variant="danger-text" onClick={() => setConfirmingDelete(true)}>
+            <Button ref={deleteBtnRef} variant="danger-text" onClick={() => setConfirmingDelete(true)}>
               Delete card
             </Button>
           )
