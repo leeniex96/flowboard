@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Unit and regression tests
+        run: npm test
+      - name: Type-check and build
+        run: npm run build
+        env:
+          # Placeholders only: the build needs the variables to exist, and tests never use real ones.
+          VITE_SUPABASE_URL: https://placeholder.invalid
+          VITE_SUPABASE_PUBLISHABLE_KEY: placeholder
+          VITE_SITE_URL: https://flowboard.example

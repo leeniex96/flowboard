@@ -7,7 +7,7 @@ const PLACEHOLDER_SITE_URL = 'https://flowboard.example'
  * Fills %SITE_URL% in HTML and emits robots.txt, sitemap.xml and llms.txt, so the
  * production domain comes from VITE_SITE_URL instead of being hard-coded.
  */
-function seoFiles(siteUrl: string): Plugin {
+export function seoFiles(siteUrl: string): Plugin {
   const AI_CRAWLERS = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'PerplexityBot', 'Google-Extended']
   return {
     name: 'flowboard-seo-files',
