@@ -20,7 +20,7 @@
 .control::placeholder { color: var(--color-muted); }
 /* Focus: 2px primary border (padding reduced by 1px so size stays the same) */
 .control:focus {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode */
   border: 2px solid var(--color-primary);
   padding: 9px 11px;
 }

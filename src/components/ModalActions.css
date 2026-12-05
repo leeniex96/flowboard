@@ -1,10 +1,10 @@
-.modal-actions { display: flex; align-items: center; gap: var(--spacing-md); }
+.modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-md); }
 .modal-actions--end { justify-content: flex-end; }
 .modal-actions--split {
   justify-content: space-between;
   padding-top: var(--spacing-lg);
   border-top: 1px solid var(--color-border);
 }
-.modal-actions__primary { display: flex; align-items: center; gap: var(--spacing-md); }
-.modal-row { display: flex; gap: var(--spacing-lg); }
-.modal-row > * { flex: 1; }
+.modal-actions__primary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-md); }
+.modal-row { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); }
+.modal-row > * { flex: 1 1 10rem; }

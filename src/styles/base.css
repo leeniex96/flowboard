@@ -14,6 +14,9 @@ body {
 }
 
 h1, h2, h3, p { margin: 0; }
+
+/* One consistent keyboard focus ring; also visible in forced-colors mode. */
+:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 

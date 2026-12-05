@@ -8,4 +8,4 @@
   color: var(--color-white);
 }
 .avatar--navbar { width: 24px; height: 24px; font-size: var(--font-size-xs); }
-.avatar--card { width: 18px; height: 18px; font-size: var(--font-size-3xs); font-weight: var(--font-weight-medium); }
+.avatar--card { width: 20px; height: 20px; font-size: var(--font-size-3xs); font-weight: var(--font-weight-medium); }

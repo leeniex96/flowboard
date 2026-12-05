@@ -9,7 +9,6 @@
 }
 .btn:disabled,
 .btn[aria-disabled='true'] { opacity: 0.6; cursor: not-allowed; }
-.btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 
 /* Filled buttons */
 .btn--primary, .btn--accent, .btn--secondary {
