@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 import Auth from './components/Auth'
 import Navbar from './components/Navbar'
-import Dashboard from './pages/Dashboard'
-import BoardView from './pages/BoardView'
 import { AnnouncerProvider } from './lib/announce'
+
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const BoardView = lazy(() => import('./pages/BoardView'))
 
 /** Tiny hash router: "#/board/<id>" shows a board, anything else shows My Boards. */
 function useBoardRoute() {
@@ -49,7 +50,9 @@ export default function App() {
   return (
     <AnnouncerProvider>
       <Navbar userEmail={session.user.email ?? ''} onHome={goHome} onSignOut={() => supabase.auth.signOut()} />
-      {boardId ? <BoardView key={boardId} boardId={boardId} onBack={goHome} /> : <Dashboard onOpenBoard={openBoard} />}
+      <Suspense fallback={<p role="status" className="page__empty">Loading…</p>}>
+        {boardId ? <BoardView key={boardId} boardId={boardId} onBack={goHome} /> : <Dashboard onOpenBoard={openBoard} />}
+      </Suspense>
     </AnnouncerProvider>
   )
 }

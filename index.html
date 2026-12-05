@@ -4,10 +4,189 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Flowboard</title>
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0369a1" />
+    <title>FlowBoard – Simple Kanban boards for small teams</title>
+    <meta name="description" content="FlowBoard is a free-to-start Kanban board app. Organize work in To Do, In Progress, In Review and Done columns with drag-and-drop cards, priorities and due dates." />
+    <link rel="canonical" href="%SITE_URL%/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FlowBoard" />
+    <meta property="og:title" content="FlowBoard – Simple Kanban boards for small teams" />
+    <meta property="og:description" content="Organize work in To Do, In Progress, In Review and Done columns with drag-and-drop cards, priorities and due dates." />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FlowBoard logo and tagline: simple Kanban boards for small teams" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FlowBoard – Simple Kanban boards for small teams" />
+    <meta name="twitter:description" content="Organize work in To Do, In Progress, In Review and Done columns with drag-and-drop cards, priorities and due dates." />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
+
+    <link rel="stylesheet" href="/src/landing/landing.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "%SITE_URL%/#website",
+            "url": "%SITE_URL%/",
+            "name": "FlowBoard",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "%SITE_URL%/#app",
+            "name": "FlowBoard",
+            "url": "%SITE_URL%/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "FlowBoard is a web-based Kanban board app for organizing tasks in To Do, In Progress, In Review and Done columns.",
+            "featureList": [
+              "Multiple boards per account",
+              "Four Kanban columns: To Do, In Progress, In Review, Done",
+              "Drag-and-drop cards between columns",
+              "High, Medium and Low priorities",
+              "Assignees and due dates on every card",
+              "Sign in with password or magic link"
+            ],
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is FlowBoard?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "FlowBoard is a web-based Kanban board app. You create boards, add cards, and move them through four columns: To Do, In Progress, In Review and Done."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does each card contain?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each card has a name, an optional description, an assignee, a High, Medium or Low priority, a due date and a status column."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I sign in to FlowBoard?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can sign up with an email and password, sign in with a password, or request a magic link that is sent to your email."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I move cards without dragging?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Open a card and change its Status to move it to another column, which works with a keyboard or screen reader."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="FlowBoard home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+            <path d="M7.5 14.1667V5.83333M7.5 14.1667C7.5 14.6087 7.3244 15.0326 7.01184 15.3452C6.69928 15.6577 6.27536 15.8333 5.83333 15.8333H4.16667C3.72464 15.8333 3.30072 15.6577 2.98816 15.3452C2.67559 15.0326 2.5 14.6087 2.5 14.1667V5.83333C2.5 5.39131 2.67559 4.96738 2.98816 4.65482C3.30072 4.34226 3.72464 4.16667 4.16667 4.16667H5.83333C6.27536 4.16667 6.69928 4.34226 7.01184 4.65482C7.3244 4.96738 7.5 5.39131 7.5 5.83333M7.5 14.1667C7.5 14.6087 7.67559 15.0326 7.98816 15.3452C8.30072 15.6577 8.72464 15.8333 9.16667 15.8333H10.8333C11.2754 15.8333 11.6993 15.6577 12.0118 15.3452C12.3244 15.0326 12.5 14.6087 12.5 14.1667M7.5 5.83333C7.5 5.39131 7.67559 4.96738 7.98816 4.65482C8.30072 4.34226 8.72464 4.16667 9.16667 4.16667H10.8333C11.2754 4.16667 11.6993 4.34226 12.0118 4.65482C12.3244 4.96738 12.5 5.39131 12.5 5.83333M12.5 14.1667V5.83333M12.5 14.1667C12.5 14.6087 12.6756 15.0326 12.9882 15.3452C13.3007 15.6577 13.7246 15.8333 14.1667 15.8333H15.8333C16.2754 15.8333 16.6993 15.6577 17.0118 15.3452C17.3244 15.0326 17.5 14.6087 17.5 14.1667V5.83333C17.5 5.39131 17.3244 4.96738 17.0118 4.65482C16.6993 4.34226 16.2754 4.16667 15.8333 4.16667H14.1667C13.7246 4.16667 13.3007 4.34226 12.9882 4.65482C12.6756 4.96738 12.5 5.39131 12.5 5.83333" stroke="#fff" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand__name">FlowBoard</span>
+      </a>
+      <nav aria-label="Primary">
+        <a class="button button--ghost" href="/app/">Sign in</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Simple Kanban boards for small teams</h1>
+        <p class="hero__lead">
+          FlowBoard is a web-based Kanban board app. Create boards, add cards, and move work through
+          To Do, In Progress, In Review and Done.
+        </p>
+        <a class="button button--primary" href="/app/">Get started</a>
+      </section>
+
+      <section class="section" aria-labelledby="features-title">
+        <h2 id="features-title">What you can do with FlowBoard</h2>
+        <ul class="features">
+          <li>
+            <h3>Multiple boards</h3>
+            <p>Keep each project on its own board and switch between them from the My Boards page.</p>
+          </li>
+          <li>
+            <h3>Four clear columns</h3>
+            <p>Every board has To Do, In Progress, In Review and Done columns with a live card count.</p>
+          </li>
+          <li>
+            <h3>Drag-and-drop cards</h3>
+            <p>Drag a card into another column, or open it and change its Status to move it.</p>
+          </li>
+          <li>
+            <h3>Priorities and due dates</h3>
+            <p>Mark cards High, Medium or Low priority, and give each one an assignee and a due date.</p>
+          </li>
+          <li>
+            <h3>Easy sign-in</h3>
+            <p>Sign in with an email and password, or request a magic link sent to your inbox.</p>
+          </li>
+          <li>
+            <h3>Accessible by design</h3>
+            <p>Keyboard-friendly dialogs, labelled forms and screen reader announcements for card changes.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <dl class="faq">
+          <div>
+            <dt>What is FlowBoard?</dt>
+            <dd>FlowBoard is a web-based Kanban board app. You create boards, add cards, and move them through four columns: To Do, In Progress, In Review and Done.</dd>
+          </div>
+          <div>
+            <dt>What does each card contain?</dt>
+            <dd>Each card has a name, an optional description, an assignee, a High, Medium or Low priority, a due date and a status column.</dd>
+          </div>
+          <div>
+            <dt>How do I sign in to FlowBoard?</dt>
+            <dd>You can sign up with an email and password, sign in with a password, or request a magic link that is sent to your email.</dd>
+          </div>
+          <div>
+            <dt>Can I move cards without dragging?</dt>
+            <dd>Yes. Open a card and change its Status to move it to another column, which works with a keyboard or screen reader.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section section--cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">Ready to organize your work?</h2>
+        <a class="button button--primary" href="/app/">Open FlowBoard</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 FlowBoard</p>
+      <a href="/app/">Sign in</a>
+    </footer>
   </body>
 </html>

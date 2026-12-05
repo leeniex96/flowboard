@@ -5,6 +5,9 @@ import Icon from './ui/Icon'
 import { TextInput } from './ui/Field'
 import './Auth.css'
 
+/** Where confirmation / magic links should return to (the app, not the landing page). */
+const APP_URL = `${window.location.origin}/app/`
+
 type Mode = 'password' | 'magic' | 'signup'
 
 const TABS: { id: Mode; label: string }[] = [
@@ -40,11 +43,11 @@ export default function Auth() {
         setMessage(error.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : 'Invalid email or password.')
       }
     } else if (mode === 'magic') {
-      const { error } = await supabase.auth.signInWithOtp({ email })
+      const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: APP_URL } })
       setIsError(error?.status === 429)
       setMessage(error?.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : 'If that email can sign in, a link is on its way. Check your inbox.')
     } else {
-      const { data, error } = await supabase.auth.signUp({ email, password })
+      const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: APP_URL } })
       if (error) {
         setIsError(true)
         setMessage(error.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : error.message)
