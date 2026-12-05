@@ -28,4 +28,4 @@ export const COLUMNS: { id: ColumnId; label: string }[] = [
 export const PRIORITIES: Priority[] = ['High', 'Medium', 'Low']
 
 /** Values the card modal edits. */
-export type CardValues = Pick<CardData, 'title' | 'description' | 'assignee' | 'priority' | 'dueDate'>
+export type CardValues = Pick<CardData, 'title' | 'description' | 'assignee' | 'priority' | 'dueDate' | 'column'>

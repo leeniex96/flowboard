@@ -73,29 +73,31 @@ export default function BoardView({ boardId, onBack }: Props) {
   }
   const close = () => setModalOpen(false)
 
-  const save = async (values: CardValues) => {
+  const save = async (values: CardValues): Promise<string | null> => {
     const fields = {
       title: values.title,
       description: values.description,
       assignee: values.assignee,
       priority: values.priority,
       due_date: values.dueDate,
+      column: values.column,
     }
     setError('')
     if (editing) {
       const { error } = await supabase.from('cards').update(fields).eq('id', editing.id)
-      if (error) return setError(error.message)
+      if (error) return error.message
       setCards((prev) => prev.map((c) => (c.id === editing.id ? { ...c, ...values } : c)))
     } else {
       const { data, error } = await supabase
         .from('cards')
-        .insert({ ...fields, board_id: boardId, column: newColumn })
+        .insert({ ...fields, board_id: boardId })
         .select()
         .single()
-      if (error) return setError(error.message)
+      if (error) return error.message
       setCards((prev) => [...prev, toCard(data as CardRow)])
     }
     close()
+    return null
   }
 
   const remove = async (id: string) => {
@@ -129,7 +131,14 @@ export default function BoardView({ boardId, onBack }: Props) {
         <h1 className="breadcrumb__name">{boardName}</h1>
         <span className="breadcrumb__count">{COLUMNS.length} columns</span>
       </div>
-      {error && <div className="notice notice--error">{error}</div>}
+      {error && (
+        <div className="notice notice--error" role="alert">
+          {error}{' '}
+          <button type="button" className="breadcrumb__link" onClick={() => setError('')}>
+            Dismiss
+          </button>
+        </div>
+      )}
       <div className="columns">
         {COLUMNS.map((col) => (
           <Column
@@ -143,7 +152,7 @@ export default function BoardView({ boardId, onBack }: Props) {
           />
         ))}
       </div>
-      {modalOpen && <CardModal card={editing} onSave={save} onDelete={remove} onClose={close} />}
+      {modalOpen && <CardModal card={editing} defaultColumn={newColumn} onSave={save} onDelete={remove} onClose={close} />}
     </main>
   )
 }

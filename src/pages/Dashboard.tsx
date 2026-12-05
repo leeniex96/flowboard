@@ -33,12 +33,13 @@ export default function Dashboard({ onOpenBoard }: { onOpenBoard: (id: string) =
       })
   }, [])
 
-  const create = async (name: string) => {
+  const create = async (name: string): Promise<string | null> => {
     setError('')
     const { data, error } = await supabase.from('boards').insert({ name }).select().single()
-    if (error) return setError(error.message)
+    if (error) return error.message
     setBoards((prev) => [...prev, toBoard(data as BoardRow)])
     setCreating(false)
+    return null
   }
 
   return (
