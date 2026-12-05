@@ -7,7 +7,8 @@
   background: transparent;
   white-space: nowrap;
 }
-.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn:disabled,
+.btn[aria-disabled='true'] { opacity: 0.6; cursor: not-allowed; }
 .btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 
 /* Filled buttons */

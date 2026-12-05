@@ -37,3 +37,8 @@
   color: var(--color-muted);
   pointer-events: none;
 }
+
+.label__required { font-weight: var(--font-weight-regular); color: var(--color-muted); text-transform: none; letter-spacing: 0; }
+.field__hint { font-size: var(--font-size-xs); color: var(--color-muted); }
+.field__error { font-size: var(--font-size-xs); color: var(--color-danger); }
+.control[aria-invalid='true'] { border-color: var(--color-danger); }

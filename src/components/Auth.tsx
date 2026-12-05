@@ -34,6 +34,7 @@ export default function Auth() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
+    if (busy) return
     setBusy(true)
     setMessage('')
     setIsError(false)
@@ -70,13 +71,12 @@ export default function Auth() {
       </div>
 
       <form className="auth__card" onSubmit={submit}>
-        <div className="auth__tabs" role="tablist">
+        <div className="auth__tabs" role="group" aria-label="Sign-in method">
           {TABS.map((t) => (
             <button
               key={t.id}
               type="button"
-              role="tab"
-              aria-selected={mode === t.id}
+              aria-pressed={mode === t.id}
               className={`auth__tab${mode === t.id ? ' auth__tab--active' : ''}`}
               onClick={() => {
                 setMode(t.id)
@@ -88,14 +88,14 @@ export default function Auth() {
           ))}
         </div>
 
-        <TextInput id="auth-email" label="Email Address" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
+        <TextInput id="auth-email" label="Email Address" type="email" placeholder="you@example.com" autoComplete={mode === 'magic' ? 'email' : 'username'} value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
         {mode !== 'magic' && (
-          <TextInput id="auth-password" label="Password" type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={mode === 'signup' ? 8 : undefined} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
+          <TextInput id="auth-password" label="Password" type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={mode === 'signup' ? 8 : undefined} hint={mode === 'signup' ? 'At least 8 characters.' : undefined} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
         )}
         <div role={isError ? 'alert' : 'status'}>
           {message && <p className={`auth__message${isError ? ' auth__message--error' : ''}`}>{isError && <strong>Error: </strong>}{message}</p>}
         </div>
-        <Button type="submit" variant="primary" className="auth__submit" disabled={busy}>
+        <Button type="submit" variant="primary" className="auth__submit" aria-disabled={busy}>
           {SUBMIT_LABEL[mode]}
         </Button>
       </form>

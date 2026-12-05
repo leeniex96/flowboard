@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { useAnnounce } from '../lib/announce'
 import ModalShell from './ui/ModalShell'
 import Button from './ui/Button'
 import { TextInput } from './ui/Field'
@@ -14,13 +15,21 @@ export default function CreateBoardModal({ onCreate, onClose }: Props) {
   const [name, setName] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [nameError, setNameError] = useState('')
+  const announce = useAnnounce()
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     const trimmed = name.trim()
-    if (!trimmed || saving) return
+    if (saving) return
+    if (!trimmed) {
+      setNameError('Enter a name for the board.')
+      document.getElementById('board-name')?.focus()
+      return
+    }
     setSaving(true)
     setError('')
+    announce('Creating board…')
     const message = await onCreate(trimmed)
     if (message) {
       setError(message)
@@ -35,7 +44,11 @@ export default function CreateBoardModal({ onCreate, onClose }: Props) {
         label="Board name"
         placeholder="e.g. Product Roadmap"
         value={name}
-        onChange={(e) => setName(e.target.value)}
+        onChange={(e) => {
+          setName(e.target.value)
+          setNameError('')
+        }}
+        error={nameError}
         required
         autoFocus
         maxLength={100}
@@ -44,7 +57,7 @@ export default function CreateBoardModal({ onCreate, onClose }: Props) {
         <Button variant="secondary" onClick={onClose}>
           Cancel
         </Button>
-        <Button type="submit" variant="primary" disabled={!name.trim() || saving}>
+        <Button type="submit" variant="primary" aria-disabled={saving}>
           {saving ? 'Creating…' : 'Create'}
         </Button>
       </div>

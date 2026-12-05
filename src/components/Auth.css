@@ -50,7 +50,7 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
 }
-.auth__tab--active { background: var(--color-white); color: var(--color-text); box-shadow: var(--shadow-card); }
+.auth__tab--active { background: var(--color-white); color: var(--color-text); box-shadow: var(--shadow-card), inset 0 0 0 2px var(--color-primary); }
 .auth__message { font-size: var(--font-size-sm); color: var(--color-muted); }
 .auth__submit { width: 100%; }
 .auth__message--error { color: var(--color-danger); }

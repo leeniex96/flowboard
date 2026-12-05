@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useAnnounce } from '../lib/announce'
 import { COLUMNS, PRIORITIES, type CardData, type CardValues, type ColumnId, type Priority } from '../types'
 import ModalShell from './ui/ModalShell'
 import Button from './ui/Button'
@@ -26,6 +27,8 @@ export default function CardModal({ card, defaultColumn, onSave, onDelete, onClo
   const [column, setColumn] = useState<ColumnId>(card?.column ?? defaultColumn)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [titleError, setTitleError] = useState('')
+  const announce = useAnnounce()
   const [confirmingDelete, setConfirmingDelete] = useState(false)
 
   const deleteBtnRef = useRef<HTMLButtonElement>(null)
@@ -42,9 +45,15 @@ export default function CardModal({ card, defaultColumn, onSave, onDelete, onClo
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    if (saving || !title.trim()) return
+    if (saving) return
+    if (!title.trim()) {
+      setTitleError('Enter a name for the card.')
+      document.getElementById('card-name')?.focus()
+      return
+    }
     setSaving(true)
     setError('')
+    announce('Saving card…')
     const message = await onSave({
       title: title.trim(),
       description: description.trim(),
@@ -62,7 +71,7 @@ export default function CardModal({ card, defaultColumn, onSave, onDelete, onClo
 
   return (
     <ModalShell title={card ? 'Edit card' : 'New card'} width={512} onClose={onClose} onSubmit={submit} error={error}>
-      <TextInput id="card-name" label="Name" placeholder="Enter card name..." value={title} onChange={(e) => setTitle(e.target.value)} required autoFocus maxLength={200} />
+      <TextInput id="card-name" label="Name" placeholder="Enter card name..." value={title} onChange={(e) => { setTitle(e.target.value); setTitleError('') }} error={titleError} required autoFocus maxLength={200} />
       <Textarea id="card-description" label="Description" labelStyle="muted-uppercase" placeholder="Add a description..." value={description} onChange={(e) => setDescription(e.target.value)} maxLength={5000} />
       <div className="modal-row">
         <Select id="card-column" label="Status" labelStyle="muted-uppercase" value={column} onChange={(e) => setColumn(e.target.value as ColumnId)}>
@@ -106,7 +115,7 @@ export default function CardModal({ card, defaultColumn, onSave, onDelete, onClo
           <Button variant="secondary" onClick={onClose}>
             Cancel
           </Button>
-          <Button type="submit" variant="primary" disabled={saving || !title.trim()}>
+          <Button type="submit" variant="primary" aria-disabled={saving}>
             {saving ? 'Saving…' : 'Save'}
           </Button>
         </div>
